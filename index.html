@@ -28,8 +28,8 @@
 
 
 .twinkle-overlay{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
-.twinkle{position:absolute;top:-8vh;left:var(--x);color:var(--sparkle-color);font-family:Georgia,serif;font-size:var(--size);opacity:0;text-shadow:0 0 2px #6f5438,0 0 5px #8a6b48;filter:drop-shadow(0 1px 2px #6b5036);animation:twinkle-drift var(--duration) var(--delay) infinite ease-in-out}
-@keyframes twinkle-drift{0%{transform:translate3d(0,-5vh,0) rotate(0deg) scale(.45);opacity:0}12%{opacity:var(--glow)}48%{transform:translate3d(var(--sway),52vh,0) rotate(100deg) scale(1);opacity:var(--glow)}82%{opacity:.35}100%{transform:translate3d(calc(var(--sway)*-.45),112vh,0) rotate(220deg) scale(.55);opacity:0}}
+.twinkle{position:absolute;top:-8vh;left:var(--x);color:var(--sparkle-color);font-family:Georgia,serif;font-size:var(--size);opacity:0;text-shadow:0 0 2px #4a3020,0 0 6px #68452c;filter:drop-shadow(0 1px 3px #50331f);animation:twinkle-drift var(--duration) var(--delay) infinite ease-in-out}
+@keyframes twinkle-drift{0%{transform:translate3d(0,-5vh,0) rotate(0deg) scale(.5);opacity:0}12%{opacity:var(--glow)}48%{transform:translate3d(var(--sway),52vh,0) rotate(100deg) scale(1.08);opacity:var(--glow)}82%{opacity:.55}100%{transform:translate3d(calc(var(--sway)*-.45),112vh,0) rotate(220deg) scale(.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.twinkle{animation:none;display:none}}
 .music-toggle,.auto-scroll-toggle{width:46px;height:46px;padding:0;justify-content:center;gap:0;border-radius:50%}.music-toggle .music-icon{font-size:19px;line-height:1}.auto-scroll-toggle #autoScrollIcon{font-size:17px;line-height:1}</style></head>
 <body>
@@ -251,17 +251,17 @@ requestAnimationFrame(function() {
   const layer = document.getElementById('twinkleOverlay');
   if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const symbols = ['✦', '✧', '⋆', '✧'];
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 38; i++) {
     const star = document.createElement('span');
     star.className = 'twinkle';
     star.textContent = symbols[Math.floor(Math.random() * symbols.length)];
     star.style.setProperty('--x', (Math.random() * 100) + 'vw');
-    star.style.setProperty('--size', (8 + Math.random() * 11) + 'px');
+    star.style.setProperty('--size', (10 + Math.random() * 13) + 'px');
     star.style.setProperty('--duration', (13 + Math.random() * 17) + 's');
     star.style.setProperty('--delay', (-Math.random() * 28) + 's');
     star.style.setProperty('--sway', ((Math.random() * 90) - 45) + 'px');
-    star.style.setProperty('--glow', (0.82 + Math.random() * 0.18).toFixed(2));
-    star.style.setProperty('--sparkle-color', Math.random() > 0.45 ? '#8b6d4c' : '#755638');
+    star.style.setProperty('--glow', (0.95 + Math.random() * 0.05).toFixed(2));
+    star.style.setProperty('--sparkle-color', Math.random() > 0.45 ? '#76502f' : '#5e3d25');
     layer.appendChild(star);
   }
 })();
