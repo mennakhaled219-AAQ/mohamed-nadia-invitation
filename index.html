@@ -26,8 +26,14 @@
 .guestbook-empty{text-align:center;color:var(--muted);font:16px 'Cormorant Garamond',serif}
 .guestbook-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 
+
+.twinkle-overlay{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
+.twinkle{position:absolute;top:-8vh;left:var(--x);color:var(--sparkle-color);font-family:Georgia,serif;font-size:var(--size);opacity:0;text-shadow:0 0 7px #fff4d8,0 0 14px #e8d5aa;animation:twinkle-drift var(--duration) var(--delay) infinite ease-in-out}
+@keyframes twinkle-drift{0%{transform:translate3d(0,-5vh,0) rotate(0deg) scale(.45);opacity:0}12%{opacity:var(--glow)}48%{transform:translate3d(var(--sway),52vh,0) rotate(100deg) scale(1);opacity:var(--glow)}82%{opacity:.35}100%{transform:translate3d(calc(var(--sway)*-.45),112vh,0) rotate(220deg) scale(.55);opacity:0}}
+@media(prefers-reduced-motion:reduce){.twinkle{animation:none;display:none}}
 </style></head>
 <body>
+<div class="twinkle-overlay" id="twinkleOverlay" aria-hidden="true"></div>
 <header class="hero"><video autoplay muted loop playsinline poster="poster.jpg"><source src="invitation.mp4" type="video/mp4"></video><div class="veil"></div><div class="hero-card"><div class="eyebrow">With full hearts, we invite you</div><div class="script" style="margin-top:20px">The wedding of</div><h1>Mohamed<br><span class="amp">&</span><br>Nadia</h1><div class="date">Saturday · 19 December 2026</div><div class="ornament">♡</div><div class="venue">ELSARAY HALL<br>SALAH SALEM</div></div><a class="scroll" href="#story">A little more to discover&nbsp; ↓</a></header>
 <section class="section" id="story"><p class="script">A new chapter begins</p><h2>And so, our forever starts.</h2><div class="ornament">✧</div><p class="copy">With love in our hearts and joy beyond words, we're beginning a beautiful new chapter. We'd be truly happy to have our favorite people beside us as we celebrate this special day.</p><p class="script" style="margin-top:35px">Please save the date</p></section>
 <section class="details"><p class="script">A day to remember</p><h2>One special day. A lifetime of memories.</h2><div class="detail-grid"><div class="detail"><div class="icon">♡</div><h3>The occasion</h3><p>Our Wedding<br>The beginning of forever</p></div><div class="detail"><div class="icon">◷</div><h3>The date</h3><p>Saturday<br>19 December 2026</p></div><div class="detail"><div class="icon">⌖</div><h3>The venue</h3><p>El Saray Hall<br>Salah Salem</p><a class="button" target="_blank" rel="noopener" href="https://maps.app.goo.gl/GDsSu93ipfeoVxYM6">Get directions ↗</a></div></div></section>
@@ -240,5 +246,26 @@ updateAutoScrollButton();
 requestAnimationFrame(function() {
   scheduleAutoScroll();
 });
+
+
+/* Delicate floating star-like twinkles across the invitation. */
+(function() {
+  const layer = document.getElementById('twinkleOverlay');
+  if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const symbols = ['✦', '✧', '⋆', '✧'];
+  for (let i = 0; i < 30; i++) {
+    const star = document.createElement('span');
+    star.className = 'twinkle';
+    star.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    star.style.setProperty('--x', (Math.random() * 100) + 'vw');
+    star.style.setProperty('--size', (8 + Math.random() * 11) + 'px');
+    star.style.setProperty('--duration', (13 + Math.random() * 17) + 's');
+    star.style.setProperty('--delay', (-Math.random() * 28) + 's');
+    star.style.setProperty('--sway', ((Math.random() * 90) - 45) + 'px');
+    star.style.setProperty('--glow', (0.35 + Math.random() * 0.5).toFixed(2));
+    star.style.setProperty('--sparkle-color', Math.random() > 0.45 ? '#fff8e9' : '#ead6ad');
+    layer.appendChild(star);
+  }
+})();
 
 </script></body></html>
