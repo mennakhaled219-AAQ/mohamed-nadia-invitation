@@ -28,7 +28,7 @@
 
 
 .twinkle-overlay{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
-.twinkle{position:absolute;top:-8vh;left:var(--x);color:var(--sparkle-color);font-family:Georgia,serif;font-size:var(--size);opacity:0;text-shadow:0 0 7px #fff4d8,0 0 14px #e8d5aa;animation:twinkle-drift var(--duration) var(--delay) infinite ease-in-out}
+.twinkle{position:absolute;top:-8vh;left:var(--x);color:var(--sparkle-color);font-family:Georgia,serif;font-size:var(--size);opacity:0;text-shadow:0 0 2px #9b8060,0 0 5px #b49a78;filter:drop-shadow(0 1px 1px #8c765e);animation:twinkle-drift var(--duration) var(--delay) infinite ease-in-out}
 @keyframes twinkle-drift{0%{transform:translate3d(0,-5vh,0) rotate(0deg) scale(.45);opacity:0}12%{opacity:var(--glow)}48%{transform:translate3d(var(--sway),52vh,0) rotate(100deg) scale(1);opacity:var(--glow)}82%{opacity:.35}100%{transform:translate3d(calc(var(--sway)*-.45),112vh,0) rotate(220deg) scale(.55);opacity:0}}
 @media(prefers-reduced-motion:reduce){.twinkle{animation:none;display:none}}
 .music-toggle,.auto-scroll-toggle{width:46px;height:46px;padding:0;justify-content:center;gap:0;border-radius:50%}.music-toggle .music-icon{font-size:19px;line-height:1}.auto-scroll-toggle #autoScrollIcon{font-size:17px;line-height:1}</style></head>
@@ -260,8 +260,8 @@ requestAnimationFrame(function() {
     star.style.setProperty('--duration', (13 + Math.random() * 17) + 's');
     star.style.setProperty('--delay', (-Math.random() * 28) + 's');
     star.style.setProperty('--sway', ((Math.random() * 90) - 45) + 'px');
-    star.style.setProperty('--glow', (0.35 + Math.random() * 0.5).toFixed(2));
-    star.style.setProperty('--sparkle-color', Math.random() > 0.45 ? '#fff8e9' : '#ead6ad');
+    star.style.setProperty('--glow', (0.55 + Math.random() * 0.3).toFixed(2));
+    star.style.setProperty('--sparkle-color', Math.random() > 0.45 ? '#b59b79' : '#9f8565');
     layer.appendChild(star);
   }
 })();
