@@ -201,21 +201,32 @@ autoScrollToggle.addEventListener('click', function() {
   scheduleAutoScroll();
 });
 
-/* Press and hold anywhere on the page to pause; release to continue. */
-document.addEventListener('pointerdown', function(event) {
-  if (event.pointerType === 'touch' || event.pointerType === 'pen' || event.pointerType === 'mouse') {
-    autoScrollHeld = true;
-    cancelAutoScrollFrame();
+/* Manual scrolling temporarily pauses auto-scroll; it resumes after 2 seconds of inactivity. */
+let manualScrollResumeTimer = null;
+function pauseForManualScroll() {
+  if (!autoScrollEnabled) return;
+  autoScrollHeld = true;
+  cancelAutoScrollFrame();
+  if (manualScrollResumeTimer !== null) clearTimeout(manualScrollResumeTimer);
+  manualScrollResumeTimer = setTimeout(function() {
+    autoScrollHeld = false;
+    manualScrollResumeTimer = null;
+    scheduleAutoScroll();
+  }, 2000);
+}
+document.addEventListener('wheel', pauseForManualScroll, { passive: true });
+document.addEventListener('touchmove', pauseForManualScroll, { passive: true });
+document.addEventListener('keydown', function(event) {
+  if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) {
+    pauseForManualScroll();
   }
 }, { passive: true });
-function releaseAutoScrollHold() {
-  if (!autoScrollHeld) return;
+window.addEventListener('blur', function() {
+  if (manualScrollResumeTimer !== null) clearTimeout(manualScrollResumeTimer);
+  manualScrollResumeTimer = null;
   autoScrollHeld = false;
   scheduleAutoScroll();
-}
-document.addEventListener('pointerup', releaseAutoScrollHold, { passive: true });
-document.addEventListener('pointercancel', releaseAutoScrollHold, { passive: true });
-window.addEventListener('blur', releaseAutoScrollHold);
+});
 document.addEventListener('visibilitychange', function() {
   if (document.hidden) {
     cancelAutoScrollFrame();
