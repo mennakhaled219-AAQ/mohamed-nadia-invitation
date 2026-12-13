@@ -193,7 +193,7 @@ function runAutoScroll(timestamp) {
     updateAutoScrollButton();
     return;
   }
-  window.scrollTo(0, window.scrollY + elapsed * 0.55);
+  window.scrollTo(0, window.scrollY + elapsed * 0.4);
   autoScrollFrame = requestAnimationFrame(runAutoScroll);
 }
 function scheduleAutoScroll() {
