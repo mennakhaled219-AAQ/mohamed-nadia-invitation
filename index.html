@@ -169,6 +169,16 @@ guestbookForm.addEventListener('submit', async function(event) {
     guestbookForm.reset();
     guestbookStatus.textContent = 'Thank you for sharing your wishes! ♡';
     await loadGuestbookMessages();\n
+
+
+  } catch (error) {
+    guestbookStatus.textContent = 'Sorry, your message could not be sent. Please try again.';
+    console.error('Guestbook submit error:', error);
+  } finally {
+    guestbookSubmit.disabled = false;
+  }
+});
+
 /* Private wedding photo uploads — guests can upload but cannot read the album. */
 const photoUploadForm=document.getElementById('photoUploadForm');
 const photoFilesInput=document.getElementById('weddingPhotoFiles');
@@ -216,13 +226,6 @@ photoUploadForm.addEventListener('submit',async function(event){
   finally{photoUploadSubmit.disabled=false}
 });
 
-  } catch (error) {
-    guestbookStatus.textContent = 'Sorry, your message could not be sent. Please try again.';
-    console.error('Guestbook submit error:', error);
-  } finally {
-    guestbookSubmit.disabled = false;
-  }
-});
 loadGuestbookMessages();
 
 /* Auto-scroll starts by default; guests can stop it or pause by holding the screen. */
