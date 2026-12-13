@@ -28,7 +28,7 @@
 
 
 .twinkle-overlay{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
-.twinkle{position:absolute;top:-8vh;left:var(--x);color:var(--sparkle-color);font-family:Georgia,serif;font-size:var(--size);opacity:0;text-shadow:0 0 2px #ffffffaa,0 0 5px #d8c3a7;filter:drop-shadow(0 1px 2px #9b8065);animation:twinkle-drift var(--duration) var(--delay) infinite ease-in-out}
+.twinkle{position:absolute;top:-8vh;left:var(--x);color:var(--sparkle-color);font-family:Georgia,serif;font-size:var(--size);opacity:0;text-shadow:0 0 2px #fff7f2,0 0 5px #d9aeb0;filter:drop-shadow(0 1px 2px #c18b91);animation:twinkle-drift var(--duration) var(--delay) infinite ease-in-out}
 @keyframes twinkle-drift{0%{transform:translate3d(0,-5vh,0) rotate(0deg) scale(.5);opacity:0}12%{opacity:var(--glow)}48%{transform:translate3d(var(--sway),52vh,0) rotate(100deg) scale(1.05);opacity:var(--glow)}82%{opacity:.4}100%{transform:translate3d(calc(var(--sway)*-.45),112vh,0) rotate(220deg) scale(.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.twinkle{animation:none;display:none}}
 .music-toggle,.auto-scroll-toggle{width:46px;height:46px;padding:0;justify-content:center;gap:0;border-radius:50%}.music-toggle .music-icon{font-size:19px;line-height:1}.auto-scroll-toggle #autoScrollIcon{font-size:17px;line-height:1}</style></head>
@@ -164,9 +164,12 @@ let autoScrollEnabled = true;
 let autoScrollHeld = false;
 let autoScrollFrame = null;
 let autoScrollLastTime = 0;
+const pageRoot = document.documentElement;
+function setAutoScrollMotion(active) { pageRoot.style.scrollBehavior = active ? 'auto' : 'smooth'; }
 
 function updateAutoScrollButton() {
   autoScrollIcon.textContent = autoScrollEnabled ? 'Ⅱ' : '▶';
+  setAutoScrollMotion(autoScrollEnabled && !autoScrollHeld);
   autoScrollToggle.setAttribute('aria-label', autoScrollEnabled ? 'Pause automatic scrolling' : 'Resume automatic scrolling');
   autoScrollToggle.setAttribute('aria-pressed', String(autoScrollEnabled));
 }
@@ -190,7 +193,7 @@ function runAutoScroll(timestamp) {
     updateAutoScrollButton();
     return;
   }
-  window.scrollBy(0, elapsed * 0.55);
+  window.scrollTo(0, window.scrollY + elapsed * 0.55);
   autoScrollFrame = requestAnimationFrame(runAutoScroll);
 }
 function scheduleAutoScroll() {
@@ -210,11 +213,13 @@ let manualScrollResumeTimer = null;
 function pauseForManualScroll() {
   if (!autoScrollEnabled) return;
   autoScrollHeld = true;
+  setAutoScrollMotion(false);
   cancelAutoScrollFrame();
   if (manualScrollResumeTimer !== null) clearTimeout(manualScrollResumeTimer);
   manualScrollResumeTimer = setTimeout(function() {
     autoScrollHeld = false;
     manualScrollResumeTimer = null;
+    setAutoScrollMotion(true);
     scheduleAutoScroll();
   }, 2000);
 }
@@ -261,7 +266,7 @@ requestAnimationFrame(function() {
     star.style.setProperty('--delay', (-Math.random() * 28) + 's');
     star.style.setProperty('--sway', ((Math.random() * 90) - 45) + 'px');
     star.style.setProperty('--glow', (0.72 + Math.random() * 0.16).toFixed(2));
-    star.style.setProperty('--sparkle-color', Math.random() > 0.45 ? '#b39470' : '#9f805d');
+    star.style.setProperty('--sparkle-color', Math.random() > 0.45 ? '#b77e83' : '#c18b91');
     layer.appendChild(star);
   }
 })();
