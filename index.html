@@ -75,9 +75,9 @@
     <form class="photo-upload-form" id="photoUploadForm">
       <label for="photoGuestName">Your name (optional)</label>
       <input id="photoGuestName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="How should we remember you?">
-      <label for="weddingPhotoFiles">Choose your photos</label>
-      <input id="weddingPhotoFiles" name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif" multiple required>
-      <p class="photo-upload-hint">Photos only · Up to 10 photos at a time · 15 MB maximum per photo. Your uploads are private and can only be viewed by Mohamed &amp; Nadia.</p>
+      <label for="weddingPhotoFiles">Take a photo</label>
+      <input id="weddingPhotoFiles" name="photos" type="file" accept="image/*" capture="environment" required>
+      <p class="photo-upload-hint">Tap to open your camera and capture a moment. You can send one photo at a time · 15 MB maximum. Your uploads are private and can only be viewed by Mohamed &amp; Nadia.</p>
       <div class="photo-preview-grid" id="photoPreviewGrid" aria-live="polite"></div>
       <button id="photoUploadSubmit" type="submit">Send our photos ♡</button>
       <p class="photo-upload-status" id="photoUploadStatus" role="status" aria-live="polite"></p>
